@@ -1,0 +1,54 @@
+{
+  "name": "translate-assistant",
+  "version": "1.0.29",
+  "private": true,
+  "description": "轻量级桌面翻译工具",
+  "author": "LICH",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:renderer": "vite",
+    "build": "tauri build",
+    "build:renderer": "vite build",
+    "build:portable": "node scripts/build-portable.mjs",
+    "tauri": "tauri",
+    "typecheck": "tsc -p tsconfig.web.json --noEmit",
+    "verify:sanitize": "node scripts/verifySanitizeFix.mjs",
+    "verify:pick-creds": "node scripts/verifyPickCreds.mjs",
+    "verify:sse": "node scripts/verifySseParse.mjs",
+    "test": "npm run typecheck && npm run verify:sanitize && npm run verify:pick-creds && npm run verify:sse && node scripts/verifyRendererUtils.mjs",
+    "test:tone": "node scripts/toneRegression.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "lucide-react": "^1.17.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4"
+  }
+}

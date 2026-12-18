@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Frontend and Tauri build output
+out/
+dist/
+build/
+coverage/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# Packaged executables and installers
+*.exe
+*.msi
+*.dmg
+*.deb
+*.AppImage
+*.sig
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and local scratch files
+*.log
+tmp/
+.tmp/
+.uploads/
+.workbuddy/
+.trae/
+
+# Editors and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local backups
+*.bak
+*.bak-*/
+
+# Runtime config can contain API credentials; never commit it.
+config.json
+config.json.bak-*

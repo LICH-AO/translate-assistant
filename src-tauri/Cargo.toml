@@ -1,0 +1,42 @@
+[package]
+name = "translate-assistant"
+version = "1.0.29"
+description = "轻量级桌面翻译工具"
+authors = ["LICH"]
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "translate_assistant_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+image = "0.25"
+screenshots = "0.8"
+chrono = "0.4"
+dirs = "5"
+
+reqwest = { version = "0.13.4", features = ["stream"] }
+# 流式响应逐块读取（http_request_stream）
+futures-util = "0.3"
+tauri-plugin-single-instance = "2.4.4"
+
+# Windows 专用：WinRT Windows.Graphics.Capture 截图 API。
+# 用 DWM 合成后位图，能抓 dropdown/tooltip/IME 候选窗等浮层，
+# 替代 GDI screenshots crate 在 Win10+ 的盲区。
+[target.'cfg(windows)'.dependencies]
+windows-capture = "1.5"
+# 截图遮罩窗口必须打上 WS_EX_NOACTIVATE：只靠 tao 的 with_focused(false) 不够，
+# tao 对无边框全屏窗口会刻意激活自己（见 lib.rs 里 create_selector_window_inner 注释）
+# Win32_UI 需要子类化窗口过程（SetWindowSubclass）拦截 WM_NCCALCSIZE
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_Graphics_Dwm"] }

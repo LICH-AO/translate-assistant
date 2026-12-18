@@ -1,0 +1,13 @@
+node_modules
+dist
+out
+build
+src-tauri/target
+src-tauri/gen
+src-tauri/Cargo.lock
+package-lock.json
+*.woff2
+*.png
+*.ico
+*.exe
+.git

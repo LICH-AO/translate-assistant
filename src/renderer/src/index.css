@@ -1,0 +1,963 @@
+/* 字体：Windows 优先使用系统 UI 字体（ClearType 小字号更清晰）；
+   HarmonyOS Sans SC 仍随包附带作为跨平台/缺字回退。 */
+
+/* HarmonyOS Sans SC —— 版权 Huawei Device Co., Ltd & Hanyi Fonts，免费可商用 */
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('./assets/fonts/HarmonyOS_Sans_SC_Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('./assets/fonts/HarmonyOS_Sans_SC_Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  src: url('./assets/fonts/HarmonyOS_Sans_SC_Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans:
+    'Microsoft YaHei UI', 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei', 'HarmonyOS Sans SC', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', 'SF Mono', monospace;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+
+  /* Color tokens - dark glassmorphism */
+  --bg-base: #0a0a0c;
+  --bg-surface: rgba(20, 20, 24, 0.6);
+  --bg-elevated: rgba(28, 28, 32, 0.85);
+  --bg-overlay: rgba(255, 255, 255, 0.04);
+  --bg-overlay-hover: rgba(255, 255, 255, 0.08);
+  --bg-overlay-active: rgba(255, 255, 255, 0.12);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.62);
+  --text-tertiary: rgba(255, 255, 255, 0.38);
+  --text-quaternary: rgba(255, 255, 255, 0.2);
+
+  --accent: #4f8aff;
+  --accent-hover: #6b9fff;
+  --accent-soft: rgba(79, 138, 255, 0.12);
+  --accent-soft-hover: rgba(79, 138, 255, 0.2);
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  font-feature-settings: 'kern', 'liga';
+  font-kerning: normal;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: auto;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-primary);
+  letter-spacing: 0;
+}
+
+/* 小字不再用过低透明度 + 过细字重，Windows 下更清晰；控件内继承同一字体。 */
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-kerning: normal;
+}
+
+/* 主题色（由 App.tsx 动态注入）*/
+:root {
+  --theme-text: #000000;
+  --theme-text-rgb: 0, 0, 0;
+  --theme-primary: #4f8aff;
+  --theme-primary-rgb: 79, 138, 255;
+  --theme-accent: #9d7aff;
+  /* 内联样式用的 themed-XX 色变量（SettingsPanel 等处 style 引用）。
+     此前未定义导致这些内联颜色静默失效（如开关关闭态轨道透明），
+     这里按下方工具类的 alpha 映射补齐，保持视觉一致 */
+  --color-themed-03: rgba(var(--theme-text-rgb), 0.07);
+  --color-themed-06: rgba(var(--theme-text-rgb), 0.13);
+  --color-themed-08: rgba(var(--theme-text-rgb), 0.15);
+  --color-themed-10: rgba(var(--theme-text-rgb), 0.17);
+  --color-themed-35: rgba(var(--theme-text-rgb), 0.62);
+  --color-themed-40: rgba(var(--theme-text-rgb), 0.66);
+  --color-themed-50: rgba(var(--theme-text-rgb), 0.72);
+}
+
+/* 主题文字色（带透明度变体）
+   小字优先保证对比度：0.58 以下仅用于装饰性元素；正文/标签至少 0.62。 */
+.text-themed {
+  color: var(--theme-text) !important;
+}
+.text-themed-95 {
+  color: rgba(var(--theme-text-rgb), 0.98) !important;
+}
+.text-themed-90 {
+  color: rgba(var(--theme-text-rgb), 0.96) !important;
+}
+.text-themed-85 {
+  color: rgba(var(--theme-text-rgb), 0.93) !important;
+}
+.text-themed-80 {
+  color: rgba(var(--theme-text-rgb), 0.9) !important;
+}
+.text-themed-70 {
+  color: rgba(var(--theme-text-rgb), 0.84) !important;
+}
+.text-themed-60 {
+  color: rgba(var(--theme-text-rgb), 0.78) !important;
+}
+.text-themed-50 {
+  color: rgba(var(--theme-text-rgb), 0.72) !important;
+}
+.text-themed-40 {
+  color: rgba(var(--theme-text-rgb), 0.66) !important;
+}
+.text-themed-35 {
+  color: rgba(var(--theme-text-rgb), 0.62) !important;
+}
+.text-themed-30 {
+  color: rgba(var(--theme-text-rgb), 0.58) !important;
+}
+.text-themed-25 {
+  color: rgba(var(--theme-text-rgb), 0.54) !important;
+}
+.text-themed-20 {
+  color: rgba(var(--theme-text-rgb), 0.5) !important;
+}
+.text-themed-15 {
+  color: rgba(var(--theme-text-rgb), 0.43) !important;
+}
+.text-themed-10 {
+  color: rgba(var(--theme-text-rgb), 0.35) !important;
+}
+.text-themed-05 {
+  color: rgba(var(--theme-text-rgb), 0.28) !important;
+}
+
+/* 主题边框色（带透明度变体）—— 提升到 0.10+ 让浅色背景也清晰可见 */
+.border-themed {
+  border-color: var(--theme-text) !important;
+}
+.border-themed-10 {
+  border-color: rgba(var(--theme-text-rgb), 0.14) !important;
+}
+.border-themed-08 {
+  border-color: rgba(var(--theme-text-rgb), 0.12) !important;
+}
+.border-themed-06 {
+  border-color: rgba(var(--theme-text-rgb), 0.1) !important;
+}
+.border-themed-04 {
+  border-color: rgba(var(--theme-text-rgb), 0.08) !important;
+}
+
+/* 主题背景色（带透明度变体）—— 提升到 0.06+ 避免在浅色背景上完全看不出
+   注：.bg-themed 是不透明纯色底，用 var(--theme-bg)（背景色），而非文字色
+       .bg-themed-XX 是半透明叠加（hover/选中），仍用文字色 with alpha */
+.bg-themed {
+  background-color: var(--theme-bg) !important;
+}
+.bg-themed-10 {
+  background-color: rgba(var(--theme-text-rgb), 0.12) !important;
+}
+.bg-themed-08 {
+  background-color: rgba(var(--theme-text-rgb), 0.1) !important;
+}
+.bg-themed-06 {
+  background-color: rgba(var(--theme-text-rgb), 0.08) !important;
+}
+.bg-themed-04 {
+  background-color: rgba(var(--theme-text-rgb), 0.06) !important;
+}
+.bg-themed-03 {
+  background-color: rgba(var(--theme-text-rgb), 0.05) !important;
+}
+
+/* 主题主色（图标色调）*/
+.text-icon {
+  color: var(--theme-primary) !important;
+}
+.bg-icon {
+  background-color: var(--theme-primary) !important;
+}
+.border-icon {
+  border-color: var(--theme-primary) !important;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Custom scrollbar - slim, refined */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Drag region for title bar */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Settings panel scrollbar */
+.settings-panel::-webkit-scrollbar,
+.settings-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slideUp {
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 译文区"新结果"高亮闪一下 —— 替代之前的 slideUp 强制重挂载 */
+@keyframes resultFlash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-resultFlash {
+  animation: resultFlash 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-3px);
+  }
+  40%,
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+/* Toast 动效 —— 入场用 spring，出场用 ease-in，progress bar linear 倒数 */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes toastIconIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-toastIn {
+  animation: toastIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toastOut {
+  animation: toastOut 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.animate-toastIconIn {
+  animation: toastIconIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-progress {
+  animation-name: toastProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transform-origin: left center;
+}
+
+.toast-progress-paused {
+  animation-play-state: paused;
+}
+
+/* 引导卡动效 —— spring 入场，pageIn 左右滑动，bubble 飘动 */
+@keyframes onboardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes onboardBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pageInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bubbleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes cornerPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-110px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(110px);
+    opacity: 0;
+  }
+}
+
+.animate-onboardIn {
+  animation: onboardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-onboardBackdrop {
+  animation: onboardBackdropIn 0.35s ease-out both;
+}
+
+.animate-pageInRight {
+  animation: pageInRight 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pageInLeft {
+  animation: pageInLeft 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.float-bubble {
+  animation: bubbleFloat 4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transform-origin: center;
+}
+
+.float-bubble-slow {
+  animation: bubbleFloat 5.5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transform-origin: center;
+}
+
+.corner-pulse {
+  animation: cornerPulse 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.sweep-line {
+  animation: sweep 3.2s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--theme-primary);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 1.4s ease-out;
+}
+
+@keyframes textShimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(128, 128, 128, 0.06) 0%,
+    rgba(128, 128, 128, 0.15) 50%,
+    rgba(128, 128, 128, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: textShimmer 1.4s infinite;
+}
+
+.theme-transition {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+button,
+[role='button'] {
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+/* Glass effect utility（历史残留：毛玻璃功能已删除。
+   blur(40px)+saturate 是 WebView2 上最贵的合成操作，透明窗口全屏应用
+   会让每次重绘都付出重新模糊的代价——已从根节点移除，仅保留背景/边框） */
+.glass {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+}
+
+.glass-subtle {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Text gradient for accents */
+.text-gradient {
+  background: linear-gradient(135deg, #4f8aff 0%, #9d7aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Range slider - custom design */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  height: 20px;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--theme-primary) 0%,
+    var(--theme-primary) var(--slider-fill, 0%),
+    rgba(var(--theme-text-rgb), 0.16) var(--slider-fill, 0%),
+    rgba(var(--theme-text-rgb), 0.16) 100%
+  );
+  border-radius: 999px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 16px;
+  width: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(var(--theme-primary-rgb), 0.24),
+    0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range']::-moz-range-track {
+  height: 6px;
+  background: rgba(var(--theme-text-rgb), 0.16);
+  border-radius: 999px;
+}
+
+input[type='range']::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(var(--theme-primary-rgb), 0.24),
+    0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* Color picker - clean */
+input[type='color'] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type='color']::-webkit-color-swatch {
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+}
+
+/* Checkbox - custom */
+input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Smooth focus */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+textarea,
+input,
+select {
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: rgba(var(--theme-text-rgb), 0.5);
+  font-weight: 400;
+}
+
+.placeholder-themed::placeholder {
+  color: rgba(var(--theme-text-rgb), 0.52) !important;
+}
+
+/* ── 品牌色顶部装饰条 ── */
+.brand-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--theme-primary) 0%, var(--theme-accent) 50%, var(--theme-primary) 100%);
+  opacity: 0.7;
+  z-index: 10;
+}
+
+/* ── 输入区聚焦光晕 ── */
+.input-glow {
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.input-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 0 0 2px rgba(var(--theme-primary-rgb), 0.25);
+}
+
+.input-focused::after {
+  opacity: 1;
+}
+
+/* ── 分割线渐变 ── */
+.divider-gradient {
+  height: 1px;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--theme-border-color) 20%,
+    var(--theme-primary) 50%,
+    var(--theme-border-color) 80%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* ── 左右分屏模式下的竖向分割线渐变（与横向 divider-gradient 镜像） ── */
+.divider-gradient-v {
+  width: 1px;
+  border: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--theme-border-color) 20%,
+    var(--theme-primary) 50%,
+    var(--theme-border-color) 80%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* ── 交换按钮旋转动画 ── */
+.swap-spin {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.swap-spin:hover {
+  transform: rotate(180deg);
+}
+
+/* ── 译文空态占位增强 ── */
+.output-empty {
+  background: linear-gradient(180deg, rgba(var(--theme-primary-rgb), 0.02) 0%, transparent 100%);
+  border-radius: 8px;
+}
+
+/* ── 语言标签 badge 微调 ── */
+.lang-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.lang-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── 滚动条跟随主题 ── */
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--theme-text-rgb), 0.1);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--theme-text-rgb), 0.2);
+}
+
+/* ── 选中文字色跟随主题主色 ── */
+::selection {
+  background: rgba(var(--theme-primary-rgb), 0.22);
+  color: var(--theme-text);
+}
+
+/* ── 历史卡片悬浮效果 ── */
+.history-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.15s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(var(--theme-primary-rgb), 0.08);
+}
+
+/* ── 翻译中脉冲点增强 ── */
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.3);
+  }
+}
+
+.animate-pulseDot {
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+/* ── 输出区结果入场 ── */
+@keyframes resultFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-resultFadeIn {
+  animation: resultFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
