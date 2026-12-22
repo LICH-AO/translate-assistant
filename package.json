@@ -4,7 +4,7 @@
   "private": true,
   "description": "轻量级桌面翻译工具",
   "author": "LICH",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

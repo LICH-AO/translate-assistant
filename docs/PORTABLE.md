@@ -57,5 +57,5 @@
 
 ## 开源与第三方组件
 
-- 本项目源码以 MIT License 发布。
+- 本项目源码以 MIT + NO CLAUDE License (MITNC-1.0) 发布（source-available，并非 OSI 认可的开源许可证）。
 - 界面在 Windows 上优先使用系统 UI 字体；项目随包附带 HarmonyOS Sans SC 作为备用字体，版权归 Huawei Device Co., Ltd.，适用 HarmonyOS Sans Fonts License Agreement；许可文本保存在源码仓库的 `src/renderer/src/assets/fonts/LICENSE.txt`。

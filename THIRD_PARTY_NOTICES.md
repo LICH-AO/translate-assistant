@@ -8,7 +8,7 @@
 - 许可：HarmonyOS Sans Fonts License Agreement
 - 完整许可文本：`src/renderer/src/assets/fonts/LICENSE.txt`
 
-字体文件仅作为应用界面的一部分使用和再分发；字体许可不等同于本项目的 MIT 源码许可。请保留字体目录中的许可文本与版权声明。
+字体文件仅作为应用界面的一部分使用和再分发；字体许可不等同于本项目的 MITNC-1.0 源码许可。请保留字体目录中的许可文本与版权声明。
 
 ## 其他依赖
 

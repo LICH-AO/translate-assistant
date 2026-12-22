@@ -4,7 +4,7 @@ version = "1.0.29"
 description = "轻量级桌面翻译工具"
 authors = ["LICH"]
 edition = "2021"
-license = "MIT"
+license-file = "../LICENSE"
 
 [lib]
 name = "translate_assistant_lib"

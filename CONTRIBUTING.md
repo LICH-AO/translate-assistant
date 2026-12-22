@@ -48,4 +48,4 @@ cargo check --locked --manifest-path src-tauri/Cargo.toml
 3. 如有 UI 变化，请附上脱敏后的截图或操作说明。
 4. 确认未提交任何生成文件、本地配置或凭据。
 
-提交即表示你同意以本项目的 MIT License 授权你的贡献（第三方字体等已有独立许可的内容除外）。
+提交即表示你同意以本项目的 MIT + NO CLAUDE License (MITNC-1.0) 授权你的贡献（第三方字体等已有独立许可的内容除外）。

@@ -134,4 +134,6 @@ npm run build:portable -- --target-dir D:\T-BuildCache\translate-assistant-targe
 
 ## 许可
 
-本项目源码以 [MIT License](LICENSE) 发布。Windows 上界面优先使用系统 UI 字体以获得更清晰的小字号渲染；项目同时随包附带 HarmonyOS Sans SC 作为备用字体，适用其独立许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和字体目录中的 `LICENSE.txt`。
+本项目源码以 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 发布：除 Anthropic, PBC 及其关联方外，任何人可以自由使用、修改、再分发和销售；Anthropic, PBC 及其关联方不获得任何授权。该许可属于 source-available，并非 OSI 认可的开源许可证。
+
+Windows 上界面优先使用系统 UI 字体以获得更清晰的小字号渲染；项目同时随包附带 HarmonyOS Sans SC 作为备用字体，适用其独立许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和字体目录中的 `LICENSE.txt`。
